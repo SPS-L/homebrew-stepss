@@ -68,7 +68,10 @@ checked=0
 problems=0
 while IFS= read -r -d '' binary
 do
-  file -b "${binary}" | grep -q 'Mach-O' || continue
+  # Captured first, not piped into grep -q: grep exits on the first match,
+  # file can then die of SIGPIPE, and pipefail would skip a real engine.
+  kind=$(file -b "${binary}")
+  [[ "${kind}" == *Mach-O* ]] || continue
   checked=$((checked + 1))
   name=$(basename "${binary}")
   # Captured first, not read from a process substitution, so that an otool
