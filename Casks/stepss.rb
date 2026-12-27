@@ -1,6 +1,6 @@
 cask "stepss" do
-  version "4.06"
-  sha256 "34e10edcbd64ab50aee83547b0ef5eed7670ab5ae71ca16363ead8277bb64bc1"
+  version "4.7"
+  sha256 "140d9ac4e798fc6f2ec3463ad7b388b97f47856e85e58315b9babe9dd8997ccb"
 
   url "https://github.com/SPS-L/stepss-java-ui/releases/download/v#{version}/STEPSS-#{version}.dmg"
   name "STEPSS"
